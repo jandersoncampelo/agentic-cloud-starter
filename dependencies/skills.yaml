@@ -1,0 +1,42 @@
+version: 1
+
+installer:
+  preferred: skills-cli
+  repository: https://github.com/vercel-labs/skills
+  scope: project
+
+sources:
+  - id: oracle-oci
+    provider: oracle
+    repository: https://github.com/oracle/skills
+    path: oci
+
+    installation:
+      command: npx skills add oracle/skills/oci
+
+    required_for:
+      - oci-free-tier
+
+  - id: cloudflare
+    provider: cloudflare
+    repository: https://github.com/cloudflare/skills
+
+    installation:
+      command: npx skills add cloudflare/skills
+
+    selected_skills:
+      - cloudflare
+      - cf-cli
+      - cloudflare-one
+
+    required_for:
+      - cloudflare-integration
+
+policy:
+  install_missing: true
+  require_installation_approval: true
+  update_existing: false
+  verify_source: true
+  prefer_pinned_versions: true
+  prefer_project_scope: true
+  allow_manual_loading: true

@@ -1,0 +1,90 @@
+version: 1
+
+tools:
+  - id: git
+    executable: git
+    context: workstation
+    required: true
+    verification: git --version
+
+  - id: ssh
+    executable: ssh
+    context: workstation
+    required: true
+    verification: ssh -V
+
+  - id: node
+    executable: node
+    context: workstation
+    required_for:
+      - skills-cli
+      - cloudflare-cli
+    verification: node --version
+
+  - id: npm
+    executable: npm
+    context: workstation
+    required_for:
+      - skills-cli
+      - cloudflare-cli
+    verification: npm --version
+
+  - id: skills-cli
+    executable: npx
+    context: workstation
+    repository: https://github.com/vercel-labs/skills
+    verification: npx skills --help
+
+  - id: oci-cli
+    executable: oci
+    context: workstation
+    repository: https://github.com/oracle/oci-cli
+    installation:
+      strategy: official-platform-specific
+      documentation: https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliinstall.htm
+    verification: oci --version
+    authentication:
+      required: true
+      provider: oracle
+    required_for:
+      - oci-free-tier
+
+  - id: cloudflare-cli
+    executable: cf
+    context: workstation
+    repository: https://github.com/cloudflare/cf
+    installation:
+      strategy: npm
+      command: npm install -g cf
+    verification: cf --help
+    authentication:
+      required: true
+      provider: cloudflare
+    required_for:
+      - cloudflare-integration
+
+  - id: cloudflared
+    executable: cloudflared
+    context: remote-host
+    repository: https://github.com/cloudflare/cloudflared
+    verification: cloudflared --version
+    required_for:
+      - cloudflare-integration
+
+  - id: docker
+    executable: docker
+    context: remote-host
+    repository: https://github.com/docker/cli
+    verification: docker --version
+    required_for:
+      - dokploy-setup
+      - postgresql-setup
+      - rustfs-setup
+      - hermes-setup
+
+policy:
+  install_missing: true
+  require_installation_approval: true
+  update_existing: false
+  verify_source: true
+  prefer_pinned_versions: true
