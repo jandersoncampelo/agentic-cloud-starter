@@ -1,0 +1,7 @@
+# Authentication
+
+Authentication is separate from installation. Obtain approval for creating credentials or changing permissions. Prefer existing scoped profiles; ask the user to complete login or MFA locally. Do not print token values, private keys, environment dumps or credential files.
+
+OCI: consult https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/cliconfigure.htm and current CLI help. Select the intended profile, authentication mode and region; if missing, guide the user through supported setup (for example `oci setup config` for API-key authentication or session authentication where applicable). Do not upload or copy private keys. Verify a narrowly scoped read-only command permitted by the user (e.g. list availability domains for the approved compartment using the selected profile and auth mode). Distinguish authentication errors from authorization or region errors.
+
+Cloudflare: consult https://github.com/cloudflare/cf and https://developers.cloudflare.com/fundamentals/api/get-started/create-token/ plus current CLI help. Use supported authentication, preferably a restricted token for the intended account/zone. Discover the actual read-only command syntax through help or the cf-cli skill; do not guess. Validate access to the intended zone/account with minimal output. A token verification alone does not prove permission for every required operation. Do not create tunnels, DNS records, Access policies or resources during bootstrap.
