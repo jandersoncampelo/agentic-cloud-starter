@@ -10,6 +10,9 @@ Build your own cloud infrastructure with AI agents, reusable Agent Skills, provi
 ![AI Agents](https://img.shields.io/badge/AI-Agent%20Agnostic-blue)
 ![Infrastructure](https://img.shields.io/badge/Infrastructure-Self--Hosted-green)
 
+> [!IMPORTANT]
+> **Work in progress — early development.** The project is inspired by Hestia, an existing personal cloud environment built with AI assistance. The reusable bootstrap workflow is under development and has not yet been fully validated. End-to-end infrastructure reproduction and cross-agent compatibility are not yet established. Do not use this project to provision production infrastructure.
+
 ---
 
 ## Overview
